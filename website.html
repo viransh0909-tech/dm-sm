@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>EVERSHINE - Online Clothing Store</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"/>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+body{background:#f5f5f5}
+nav{background:white;padding:15px 40px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:1000;box-shadow:0 2px 10px rgba(0,0,0,0.1)}
+.logo{font-size:32px;font-weight:bold;color:#ff3f6c}
+.nav-links{display:flex;gap:25px}
+.nav-links a{text-decoration:none;color:black;font-weight:bold;transition:.3s;cursor:pointer}
+.nav-links a:hover{color:#ff3f6c}
+.search-box{display:flex;align-items:center;background:#f0f0f0;padding:8px 15px;border-radius:30px}
+.search-box input{border:none;background:none;outline:none;width:180px}
+.icons{display:flex;gap:20px;font-size:22px}
+.icons i{cursor:pointer;transition:.3s}
+.icons i:hover{color:#ff3f6c}
+.hero{height:90vh;background:url('https://images.unsplash.com/photo-1441986300917-64674bd600d8?q=80&w=1600&auto=format&fit=crop');background-size:cover;background-position:center;display:flex;align-items:center;justify-content:center;text-align:center;color:white;position:relative}
+.hero::before{content:'';position:absolute;width:100%;height:100%;background:rgba(0,0,0,.5)}
+.hero-content{position:relative;z-index:1}
+.hero h1{font-size:70px;margin-bottom:20px}
+.hero p{font-size:22px;margin-bottom:30px}
+.hero button{padding:15px 35px;border:none;border-radius:30px;font-size:18px;cursor:pointer;margin:10px;transition:.3s}
+.shop-btn{background:#ff3f6c;color:white}.shop-btn:hover{background:#e7335e;transform:scale(1.05)}
+.explore-btn{background:white}.explore-btn:hover{background:#ddd;transform:scale(1.05)}
+.section-title{text-align:center;margin:60px 0 30px;font-size:40px}
+.categories{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:0 40px}
+.category{position:relative;overflow:hidden;border-radius:20px;cursor:pointer}
+.category img{width:100%;height:350px;object-fit:cover;transition:.5s}.category:hover img{transform:scale(1.1)}
+.category h2{position:absolute;bottom:20px;left:20px;color:white;font-size:30px}
+.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px;padding:40px}
+.product-card{background:white;border-radius:20px;overflow:hidden;box-shadow:0 5px 15px rgba(0,0,0,.1);transition:.3s}
+.product-card:hover{transform:translateY(-10px)}
+.product-card img{width:100%;height:350px;object-fit:cover}
+.product-info{padding:20px}
+.product-info h3{margin-bottom:10px}.price{color:#ff3f6c;font-size:24px;font-weight:bold;margin:10px 0}
+.rating{color:gold;margin-bottom:10px}
+.buttons{display:flex;gap:10px}
+.buttons button{flex:1;padding:12px;border:none;border-radius:25px;cursor:pointer;font-weight:bold;transition:.3s}
+.cart-btn{background:#eee}.cart-btn:hover{background:#ddd}
+.buy-btn{background:#ff3f6c;color:white}.buy-btn:hover{background:#e7335e}
+.offer{background:linear-gradient(45deg,#ff3f6c,#7b2ff7);color:white;text-align:center;padding:70px 20px;margin-top:40px}
+.offer h1{font-size:50px;margin-bottom:20px}
+.offer button{padding:15px 35px;border:none;border-radius:30px;cursor:pointer;font-size:18px;font-weight:bold;margin-top:20px}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px;padding:50px 40px}
+.feature{background:white;padding:30px;text-align:center;border-radius:20px;box-shadow:0 5px 15px rgba(0,0,0,.1)}
+.newsletter{text-align:center;padding:80px 20px;background:#f0f0f0}
+.newsletter input{width:300px;max-width:90%;padding:15px;border:none;border-radius:30px;margin-top:20px}
+.newsletter button{padding:15px 30px;border:none;background:#ff3f6c;color:white;border-radius:30px;margin-left:10px;cursor:pointer}
+footer{background:black;color:white;padding:50px 40px}
+.footer-container{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px}
+footer h2{margin-bottom:20px;color:#ff3f6c}footer p{margin:10px 0;color:#ccc}
+.copyright{text-align:center;margin-top:40px;color:#777}
+@media(max-width:900px){nav{flex-direction:column;gap:15px}.hero h1{font-size:45px}.hero p{font-size:18px}.nav-links{flex-wrap:wrap;justify-content:center}}
+</style>
+</head>
+<body>
+<nav>
+<div class="logo">EVERSHINE</div>
+<div class="nav-links">
+<a onclick="filterProducts('all')">Home</a>
+<a onclick="filterProducts('men')">Men</a>
+<a onclick="filterProducts('women')">Women</a>
+<a onclick="filterProducts('footwear')">Footwear</a>
+<a onclick="filterProducts('accessories')">Accessories</a>
+</div>
+<div class="search-box">
+<i class="fa fa-search"></i>
+<input type="text" id="searchInput" placeholder="Search products..." onkeyup="searchProducts()">
+</div>
+<div class="icons">
+<i class="fa fa-user"></i>
+<i class="fa fa-heart"></i>
+<i class="fa fa-cart-shopping"></i>
+</div>
+</nav>
+<section class="hero">
+<div class="hero-content">
+<h1>WELCOME TO EVERSHINE</h1>
+<p>Discover Trendy Fashion For Men & Women</p>
+<button class="shop-btn">Shop Now</button>
+<button class="explore-btn">Explore Collection</button>
+</div>
+</section>
+<h1 class="section-title">Shop By Category</h1>
+<section class="categories">
+<div class="category" onclick="filterProducts('men')"><img src="https://images.unsplash.com/photo-1512436991641-6745cdb1723f?q=80&w=1200&auto=format&fit=crop"><h2>Men</h2></div>
+<div class="category" onclick="filterProducts('women')"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?q=80&w=1200&auto=format&fit=crop"><h2>Women</h2></div>
+<div class="category" onclick="filterProducts('footwear')"><img src="https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop"><h2>Footwear</h2></div>
+<div class="category" onclick="filterProducts('accessories')"><img src="https://images.unsplash.com/photo-1523170335258-f5ed11844a49?q=80&w=1200&auto=format&fit=crop"><h2>Accessories</h2></div>
+</section>
+<h1 class="section-title">Trending Products</h1>
+<section class="products" id="productsContainer"></section>
+<section class="offer">
+<h1>MEGA FASHION SALE</h1>
+<p>Get up to 60% OFF on selected products</p>
+<button>Grab Offers</button>
+</section>
+<section class="features">
+<div class="feature"><h2>Free Shipping</h2><p>Free delivery on orders above ₹999</p></div>
+<div class="feature"><h2>Easy Returns</h2><p>7 days easy return policy</p></div>
+<div class="feature"><h2>Secure Payment</h2><p>100% secure transactions</p></div>
+<div class="feature"><h2>24/7 Support</h2><p>Dedicated customer service</p></div>
+</section>
+<section class="newsletter">
+<h1>Subscribe For Updates</h1>
+<p>Get latest offers and fashion updates</p>
+<div style="margin-top:20px;">
+<input type="email" placeholder="Enter your email">
+<button>Subscribe</button>
+</div>
+</section>
+<footer>
+<div class="footer-container">
+<div><h2>EVERSHINE</h2><p>Your premium online clothing destination.</p></div>
+<div><h2>Quick Links</h2><p>Home</p><p>Shop</p><p>Offers</p><p>Contact</p></div>
+<div><h2>Customer Support</h2><p>Track Order</p><p>Returns</p><p>FAQs</p></div>
+<div><h2>Contact</h2><p>📍 Pune, Maharashtra</p><p>📧 support@evershine.com</p><p>📞 +91 9876543210</p></div>
+</div>
+<div class="copyright">© 2026 EVERSHINE. All Rights Reserved.</div>
+</footer>
+<script>
+const products=[
+{name:'Classic Black Hoodie',price:'₹1499',category:'men',image:'https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?q=80&w=1200&auto=format&fit=crop'},
+{name:'Casual Cargo Pants',price:'₹1299',category:'men',image:'https://images.unsplash.com/photo-1506629905607-d405b7a15d1b?q=80&w=1200&auto=format&fit=crop'},
+{name:'Elegant Summer Dress',price:'₹1799',category:'women',image:'https://images.unsplash.com/photo-1496747611176-843222e1e57c?q=80&w=1200&auto=format&fit=crop'},
+{name:'Oversized Streetwear Tee',price:'₹999',category:'women',image:'https://images.unsplash.com/photo-1523398002811-999ca8dec234?q=80&w=1200&auto=format&fit=crop'},
+{name:'White Sneakers',price:'₹1999',category:'footwear',image:'https://images.unsplash.com/photo-1542291026-7eec264c27ff?q=80&w=1200&auto=format&fit=crop'},
+{name:'Running Shoes',price:'₹2499',category:'footwear',image:'https://images.unsplash.com/photo-1543508282-6319a3e2621f?q=80&w=1200&auto=format&fit=crop'},
+{name:'Leather Boots',price:'₹2999',category:'footwear',image:'https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?q=80&w=1200&auto=format&fit=crop'},
+{name:'Luxury Watch',price:'₹3499',category:'accessories',image:'https://images.unsplash.com/photo-1524805444758-089113d48a6d?q=80&w=1200&auto=format&fit=crop'},
+{name:'Stylish Sunglasses',price:'₹899',category:'accessories',image:'https://images.unsplash.com/photo-1511499767150-a48a237f0083?q=80&w=1200&auto=format&fit=crop'}
+];
+function displayProducts(items){
+const container=document.getElementById('productsContainer');
+container.innerHTML='';
+items.forEach(product=>{
+container.innerHTML+=`<div class="product-card">
+<img src="${product.image}">
+<div class="product-info">
+<h3>${product.name}</h3>
+<div class="rating">★★★★★</div>
+<div class="price">${product.price}</div>
+<div class="buttons">
+<button class="cart-btn" onclick="addToCart()">Add to Cart</button>
+<button class="buy-btn">Buy Now</button>
+</div></div></div>`;
+});}
+function filterProducts(category){
+if(category==='all'){displayProducts(products);}
+else{displayProducts(products.filter(product=>product.category===category));}}
+function searchProducts(){
+const search=document.getElementById('searchInput').value.toLowerCase();
+const filtered=products.filter(product=>product.name.toLowerCase().includes(search));
+displayProducts(filtered);
+}
+function addToCart(){alert('Product Added To Cart!');}
+displayProducts(products);
+</script>
+</body>
+</html>
